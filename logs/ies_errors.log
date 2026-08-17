@@ -1,0 +1,205 @@
+[2026-08-11 10:52:47,957] ERROR ies - Unhandled exception in ApplicationRegistrationAPIView: 'Settings' object has no attribute 'SSN_API_BASE_URL'
+Traceback (most recent call last):
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "C:\Users\Shubham\django_project\IES_application\ar\views.py", line 30, in post
+    application = ApplicationRegistrationService.register(
+        serializer.validated_data, created_by_user=request.user
+    )
+  File "C:\Users\Shubham\django_project\IES_application\ar\services.py", line 110, in register
+    record = SSNVerificationService.validate_ssn(ssn)
+  File "C:\Users\Shubham\django_project\IES_application\ar\services.py", line 44, in validate_ssn
+    url = f"{settings.SSN_API_BASE_URL}/citizens/validate-ssn/"
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\conf\__init__.py", line 77, in __getattr__
+    val = getattr(_wrapped, name)
+AttributeError: 'Settings' object has no attribute 'SSN_API_BASE_URL'
+[2026-08-11 11:50:44,228] ERROR ies - SSN validation service connection failed: http://127.0.0.1:8001/api/citizens/validate-ssn/
+[2026-08-12 21:47:31,047] ERROR ies - Unhandled exception in ChildrenAPIView: django.db.models.query.QuerySet.create() argument after ** must be a mapping, not list
+Traceback (most recent call last):
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "C:\Users\Shubham\django_project\IES_Application\dc\views.py", line 73, in post
+    child = DataCollectionService.add_child(case_num, serializer.validated_data)
+  File "C:\Users\Shubham\django_project\IES_Application\dc\services.py", line 51, in add_child
+    child = Child.objects.create(case_num=application, **validated_data)
+TypeError: django.db.models.query.QuerySet.create() argument after ** must be a mapping, not list
+[2026-08-13 00:09:38,028] ERROR ies - Database error in PlanSelectionAPIView: (1062, "Duplicate entry '1-1' for key 'dc_plan_selection.DC_PLAN_SELECTION_CASE_NUM_PLAN_ID_8c8e3b1f_uniq'")
+Traceback (most recent call last):
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\backends\mysql\base.py", line 78, in execute
+    return self.cursor.execute(query, args)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+    ~~~~~~~~^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+MySQLdb.IntegrityError: (1062, "Duplicate entry '1-1' for key 'dc_plan_selection.DC_PLAN_SELECTION_CASE_NUM_PLAN_ID_8c8e3b1f_uniq'")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "C:\Users\Shubham\django_project\IES_Application\dc\views.py", line 99, in post
+    selections = DataCollectionService.select_plans(case_num, serializer.validated_data["plan_ids"])
+  File "C:\Users\Shubham\django_project\IES_Application\dc\services.py", line 80, in select_plans
+    PlanSelection.objects.bulk_create(selections)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\query.py", line 833, in bulk_create
+    returned_columns = self._batched_insert(
+        objs_without_pk,
+    ...<4 lines>...
+        unique_fields=unique_fields,
+    )
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\query.py", line 1956, in _batched_insert
+    self._insert(
+    ~~~~~~~~~~~~^
+        item,
+        ^^^^^
+    ...<5 lines>...
+        returning_fields=returning_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\query.py", line 1918, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\sql\compiler.py", line 1925, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\utils.py", line 94, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\backends\mysql\base.py", line 78, in execute
+    return self.cursor.execute(query, args)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+    ~~~~~~~~^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+django.db.utils.IntegrityError: (1062, "Duplicate entry '1-1' for key 'dc_plan_selection.DC_PLAN_SELECTION_CASE_NUM_PLAN_ID_8c8e3b1f_uniq'")
+[2026-08-14 23:48:14,148] ERROR ies - Unhandled exception in ApplicationRegistrationAPIView: Cannot resolve keyword 'ssn_no' into field. Choices are: benefits, case_num, children, city_name, created_by, created_by_id, created_date, dob, education_details, eligibility_details, email, house_num, income_details, name, notices, phno, plan_selections, ssn, state_name
+Traceback (most recent call last):
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "C:\Users\Shubham\django_project\IES_Application\ar\views.py", line 30, in post
+    application = ApplicationRegistrationService.register(
+        serializer.validated_data, created_by_user=request.user
+    )
+  File "C:\Users\Shubham\django_project\IES_Application\ar\services.py", line 107, in register
+    if Application.objects.filter(ssn_no=ssn).exists():
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\query.py", line 1542, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\query.py", line 1560, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\query.py", line 1570, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\sql\query.py", line 1676, in add_q
+    clause, _ = self._add_q(q_object, can_reuse)
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\sql\query.py", line 1708, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ~~~~~~~~~~~~~~~~~^
+        child,
+        ^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\sql\query.py", line 1556, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg, summarize)
+                                        ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\sql\query.py", line 1363, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+                                ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\sql\query.py", line 1842, in names_to_path
+    raise FieldError(
+    ...<2 lines>...
+    )
+django.core.exceptions.FieldError: Cannot resolve keyword 'ssn_no' into field. Choices are: benefits, case_num, children, city_name, created_by, created_by_id, created_date, dob, education_details, eligibility_details, email, house_num, income_details, name, notices, phno, plan_selections, ssn, state_name
+[2026-08-14 23:49:07,393] ERROR ies - Unhandled exception in ApplicationRegistrationAPIView: Cannot resolve keyword 'ssn_no' into field. Choices are: benefits, case_num, children, city_name, created_by, created_by_id, created_date, dob, education_details, eligibility_details, email, house_num, income_details, name, notices, phno, plan_selections, ssn, state_name
+Traceback (most recent call last):
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "C:\Users\Shubham\django_project\IES_Application\ar\views.py", line 30, in post
+    application = ApplicationRegistrationService.register(
+        serializer.validated_data, created_by_user=request.user
+    )
+  File "C:\Users\Shubham\django_project\IES_Application\ar\services.py", line 107, in register
+    if Application.objects.filter(ssn_no=ssn).exists():
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\query.py", line 1542, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\query.py", line 1560, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\query.py", line 1570, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\sql\query.py", line 1676, in add_q
+    clause, _ = self._add_q(q_object, can_reuse)
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\sql\query.py", line 1708, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ~~~~~~~~~~~~~~~~~^
+        child,
+        ^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\sql\query.py", line 1556, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg, summarize)
+                                        ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\sql\query.py", line 1363, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+                                ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shubham\django_project\venv\Lib\site-packages\django\db\models\sql\query.py", line 1842, in names_to_path
+    raise FieldError(
+    ...<2 lines>...
+    )
+django.core.exceptions.FieldError: Cannot resolve keyword 'ssn_no' into field. Choices are: benefits, case_num, children, city_name, created_by, created_by_id, created_date, dob, education_details, eligibility_details, email, house_num, income_details, name, notices, phno, plan_selections, ssn, state_name
