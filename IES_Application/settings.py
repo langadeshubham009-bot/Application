@@ -164,6 +164,14 @@ MEDIA_ROOT = BASE_DIR / "media"
 # Matches the "10 threads" figure from the project doc.
 CO_BATCH_THREAD_POOL_SIZE = config("CO_BATCH_THREAD_POOL_SIZE", default=10, cast=int)
 
+# BI module — SFTP server the monthly payment file gets uploaded to.
+# (See bi/sftp_client.py docstring for why SFTP instead of plain FTP.)
+BI_SFTP_HOST = config("BI_SFTP_HOST", default="127.0.0.1")
+BI_SFTP_PORT = config("BI_SFTP_PORT", default=22, cast=int)
+BI_SFTP_USER = config("BI_SFTP_USER", default="bi_user")
+BI_SFTP_PASSWORD = config("BI_SFTP_PASSWORD", default="")
+BI_SFTP_REMOTE_DIR = config("BI_SFTP_REMOTE_DIR", default="/incoming/benefit_payments")
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
