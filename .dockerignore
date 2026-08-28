@@ -1,0 +1,35 @@
+# Never bake secrets into the image
+.env
+.env.*
+*.pem
+*.key
+
+# Version control
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+venv/
+env/
+.venv/
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+logs/
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Tests / docs not needed in the image
+tests/
+*.md
+docs/

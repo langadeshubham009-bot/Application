@@ -1,0 +1,153 @@
+# IES — AWS Deployment Setup Guide
+
+This covers everything that needs to be created **once, manually** (via
+AWS Console or CLI) before the GitHub Actions pipeline can deploy
+automatically. The pipeline only handles build → push → deploy — it
+does not create the underlying AWS infrastructure.
+
+---
+
+## 1. IAM — three roles needed, each with a different job
+
+### a) `ecsTaskExecutionRole`
+Used by ECS itself (not your app) to start the container — pull the
+image from ECR, write logs to CloudWatch, fetch secrets from Secrets
+Manager.
+
+```bash
+aws iam create-role --role-name ecsTaskExecutionRole \
+  --assume-role-policy-document file://trust-ecs-tasks.json
+
+aws iam attach-role-policy --role-name ecsTaskExecutionRole \
+  --policy-arn arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
+```
+
+`trust-ecs-tasks.json`:
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Principal": { "Service": "ecs-tasks.amazonaws.com" },
+    "Action": "sts:AssumeRole"
+  }]
+}
+```
+
+Then add an inline policy so it can read your specific secrets:
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": "secretsmanager:GetSecretValue",
+    "Resource": [
+      "arn:aws:secretsmanager:us-east-1:ACCOUNT_ID:secret:ies/*"
+    ]
+  }]
+}
+```
+
+### b) `ecsTaskRole`
+Used by **your Django app itself**, if it ever needs to call AWS
+directly (e.g. if you later add S3 upload for BI/CO files). Not
+strictly needed yet since we're not calling AWS SDK from the app —
+create it now anyway so you don't have to redo the task definition
+later when you do add that.
+
+### c) GitHub Actions deploy role (`github-actions-ecs-deploy`)
+This is what lets GitHub Actions deploy **without storing any AWS
+access keys as GitHub Secrets** — it uses OIDC (GitHub proves its
+identity, AWS trusts it based on your GitHub repo, not a stored
+password).
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Principal": {
+      "Federated": "arn:aws:iam::ACCOUNT_ID:oidc-provider/token.actions.githubusercontent.com"
+    },
+    "Action": "sts:AssumeRoleWithWebIdentity",
+    "Condition": {
+      "StringEquals": { "token.actions.githubusercontent.com:aud": "sts.amazonaws.com" },
+      "StringLike": { "token.actions.githubusercontent.com:sub": "repo:YOUR_GITHUB_USERNAME/YOUR_REPO:ref:refs/heads/main" }
+    }
+  }]
+}
+```
+
+Permissions this role needs: `ecr:GetAuthorizationToken`, `ecr:BatchCheckLayerAvailability`,
+`ecr:PutImage`, `ecr:InitiateLayerUpload`, `ecr:UploadLayerPart`,
+`ecr:CompleteLayerUpload`, `ecs:RegisterTaskDefinition`,
+`ecs:UpdateService`, `ecs:DescribeServices`, and
+`iam:PassRole` (for the two roles above — this lets GitHub Actions
+hand off those roles to ECS, without which deployment fails with a
+permission error).
+
+You'll also need to register GitHub's OIDC provider in IAM once —
+AWS Console → IAM → Identity providers → Add provider →
+`token.actions.githubusercontent.com`.
+
+---
+
+## 2. Amazon ECR
+```bash
+aws ecr create-repository --repository-name ies-application
+```
+
+## 3. CloudWatch log group
+```bash
+aws logs create-log-group --log-group-name /ecs/ies-application
+```
+(If you skip this, ECS will try to auto-create it as long as
+`ecsTaskExecutionRole` has `logs:CreateLogGroup` — safer to just
+create it explicitly once.)
+
+## 4. Secrets Manager — store your sensitive values
+```bash
+aws secretsmanager create-secret --name ies/django-secret-key --secret-string "your-real-secret-key"
+aws secretsmanager create-secret --name ies/db-password --secret-string "your-db-password"
+aws secretsmanager create-secret --name ies/bi-sftp-password --secret-string "your-sftp-password"
+```
+Copy the ARNs this returns into `taskdef.json`.
+
+## 5. Application Load Balancer
+
+- **Target group**: type = `IP` (required for Fargate `awsvpc` mode, not `instance`), port 8000, health check path `/health/`.
+- **Security group on the ECS tasks**: only allow inbound traffic on port 8000 **from the ALB's security group** — not from the whole internet. The ALB is the only thing that should talk to your containers directly.
+- **Listener**: 80/443 on the ALB → forwards to the target group.
+
+## 6. ECS Cluster + Service
+```bash
+aws ecs create-cluster --cluster-name ies-cluster
+
+aws ecs create-service \
+  --cluster ies-cluster \
+  --service-name ies-service \
+  --task-definition ies-task \
+  --desired-count 2 \
+  --launch-type FARGATE \
+  --network-configuration "awsvpcConfiguration={subnets=[subnet-xxx,subnet-yyy],securityGroups=[sg-xxx],assignPublicIp=ENABLED}" \
+  --load-balancers "targetGroupArn=arn:aws:elasticloadbalancing:...,containerName=ies-app,containerPort=8000"
+```
+`desired-count: 2` — always run at least 2 tasks, not 1. If you only
+run 1 and it fails a health check, your whole application goes down
+during the replacement. With 2+, the ALB just stops sending traffic
+to the unhealthy one while the other keeps serving.
+
+## 7. GitHub repo setup
+No AWS keys needed in GitHub Secrets at all (that's the point of
+OIDC) — just make sure the workflow file's `role-to-assume` ARN
+matches the role you created in step 1c.
+
+---
+
+## First deploy checklist
+1. RDS MySQL instance running, reachable from the ECS subnets
+2. Run migrations once manually against RDS before first deploy (`python manage.py migrate` from your local machine pointed at RDS, or as a one-off ECS task)
+3. All 3 secrets created in Secrets Manager
+4. `taskdef.json` — replace every `ACCOUNT_ID` and placeholder URL with real values
+5. Push to `main` → GitHub Actions should build, push to ECR, and deploy
+6. Check `/ecs/ies-application` log group in CloudWatch to confirm the app started cleanly
