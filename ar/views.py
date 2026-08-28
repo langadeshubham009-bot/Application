@@ -52,3 +52,4 @@ class ApplicationViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, views
     serializer_class = ApplicationSerializer
     permission_classes = [IsAuthenticated]
     lookup_field = "case_num"
+

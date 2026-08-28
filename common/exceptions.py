@@ -82,6 +82,17 @@ class ApplicationNotFoundError(ResourceNotFoundError):
     default_code = "application_not_found"
 
 
+class FTPUploadError(APIException):
+    """
+    Raised when the BI payment file fails to upload to the (S)FTP
+    server — connection refused, auth failure, timeout, etc.
+    """
+
+    status_code = status.HTTP_502_BAD_GATEWAY
+    default_detail = "Failed to upload payment file to the bank transfer server."
+    default_code = "ftp_upload_failed"
+
+
 class NoDataCollectedError(APIException):
     """
     Raised when ED tries to determine eligibility for a case that has

@@ -26,8 +26,7 @@ class ApplicationRegistrationSerializer(serializers.Serializer):
         digits_only = value.replace("-", "")
         if not digits_only.isdigit() or len(digits_only) != 9:
             raise serializers.ValidationError("SSN must be 9 digits.")
-        return value
-
+        return value            
 
 class ApplicationSerializer(serializers.ModelSerializer):
     """
