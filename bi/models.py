@@ -19,7 +19,10 @@ class BenefitInfo(models.Model):
 
     benefit_id = models.AutoField(primary_key=True, db_column="BENEFIT_ID")
     case_num = models.ForeignKey(
-        Application, on_delete=models.CASCADE, related_name="benefits", db_column="CASE_NUM"
+        Application, 
+        on_delete=models.CASCADE, 
+        related_name="benefits", 
+        db_column="CASE_NUM"
     )
     benefit_month_year = models.CharField(max_length=7, db_column="BENEFIT_MONTH_YEAR")  # e.g. "2026-08"
     benefit_amt = models.DecimalField(max_digits=12, decimal_places=2, db_column="BENEFIT_AMT")

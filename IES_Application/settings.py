@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     # Third-party
     'rest_framework',
     'rest_framework_simplejwt',
+    'corsheaders',
 
     # IES apps
     'accounts',
@@ -48,6 +49,7 @@ AUTH_USER_MODEL = "accounts.User"
 
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -115,6 +117,24 @@ AUTH_PASSWORD_VALIDATORS = [
 # Django REST Framework configuration
 # This is what makes DRF authenticate requests using JWT (Authorization: Bearer <token>)
 # instead of Django's default session/cookie auth.
+
+# ---------------------------------------------------------------------------
+# CORS — allows the React dev server (different port = different origin)
+# to call this API from the browser. Without this, the browser blocks
+# every request before it even reaches Django, and preflight OPTIONS
+# requests get evaluated against view permissions incorrectly.
+# ---------------------------------------------------------------------------
+CORS_ALLOWED_ORIGINS = config(
+    "CORS_ALLOWED_ORIGINS", default="http://localhost:5173,http://127.0.0.1:5173"
+).split(",")
+
+# Lets the browser send the Authorization header (our JWT) on real requests
+# after preflight succeeds. corsheaders includes this by default, but
+# listing it explicitly avoids any surprises.
+CORS_ALLOW_HEADERS = [
+    "accept", "authorization", "content-type", "origin",
+    "user-agent", "x-csrftoken", "x-requested-with",
+]
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (

@@ -29,6 +29,7 @@ urlpatterns = [
     path("api/dc/", include("dc.urls")),
     path("api/ed/", include("ed.urls")),
     path("api/co/", include("co.urls")),
+    path("api/bi/", include("bi.urls")),
 ]
  
 if settings.DEBUG:

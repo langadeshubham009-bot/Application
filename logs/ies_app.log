@@ -1222,3 +1222,319 @@ django.core.exceptions.FieldError: Cannot resolve keyword 'ssn_no' into field. C
 [2026-08-17 20:45:02,318] INFO ies - Notice generated. case_num=3 plan=MEDICARE notice_id=2
 [2026-08-17 20:45:02,319] INFO ies - CO batch complete. total=2 succeeded=2 failed=0 duration_seconds=0.06
 [2026-08-17 20:45:02,322] INFO django.server - "POST /api/co/batch/run/ HTTP/1.1" 200 60
+[2026-08-21 22:56:09,924] INFO django.utils.autoreload - Watching for file changes with StatReloader
+[2026-08-21 22:56:19,703] INFO django.server - "POST /api/accounts/login/ HTTP/1.1" 200 823
+[2026-08-21 22:56:58,167] INFO django.server - "GET /api/co/batch/status/ HTTP/1.1" 200 22
+[2026-08-21 23:02:14,717] INFO django.utils.autoreload - C:\Users\Shubham\django_project\IES_Application\IES_Application\urls.py changed, reloading.
+[2026-08-21 23:02:16,734] INFO django.utils.autoreload - Watching for file changes with StatReloader
+[2026-08-21 23:03:34,813] INFO django.utils.autoreload - Watching for file changes with StatReloader
+[2026-08-21 23:05:51,858] INFO django.utils.autoreload - C:\Users\Shubham\django_project\IES_Application\common\__init__.py changed, reloading.
+[2026-08-21 23:05:54,528] INFO django.utils.autoreload - Watching for file changes with StatReloader
+[2026-08-21 23:11:05,077] WARNING ies - Handled exception in RunBIBatchAPIView: PermissionDenied | status=403 | detail={'detail': ErrorDetail(string='Only Admin users can perform this action.', code='permission_denied')}
+[2026-08-21 23:11:05,087] WARNING django.request - Forbidden: /api/bi/batch/run/
+[2026-08-21 23:11:05,105] WARNING django.server - "POST /api/bi/batch/run/ HTTP/1.1" 403 104
+[2026-08-21 23:11:48,566] INFO django.utils.autoreload - C:\Users\Shubham\django_project\IES_Application\bi\views.py changed, reloading.
+[2026-08-21 23:11:52,152] INFO django.utils.autoreload - Watching for file changes with StatReloader
+[2026-08-21 23:12:00,216] INFO django.utils.autoreload - C:\Users\Shubham\django_project\IES_Application\bi\views.py changed, reloading.
+[2026-08-21 23:12:04,482] INFO django.utils.autoreload - Watching for file changes with StatReloader
+[2026-08-21 23:12:10,977] INFO ies - BI batch manually triggered by user=rihan@ies.com month_year=None
+[2026-08-21 23:12:11,028] INFO ies - BI batch starting for 2026-08. pending_cases=1
+[2026-08-21 23:12:11,059] INFO ies - Payment file generated: C:\Users\Shubham\django_project\IES_Application\media\bi_staging\benefit_payments_2026-08.csv (1 citizens)
+[2026-08-21 23:12:11,076] INFO ies - Connecting to SFTP server 127.0.0.1:22 to upload benefit_payments_2026-08.csv
+[2026-08-21 23:12:12,036] INFO ies - SFTP upload succeeded: C:\Users\Shubham\django_project\IES_Application\media\bi_staging\benefit_payments_2026-08.csv -> /C:/Users/Shubham/sftp/incoming/benefit_payments_2026-08.csv
+[2026-08-21 23:12:12,052] INFO ies - Local staging file removed: C:\Users\Shubham\django_project\IES_Application\media\bi_staging\benefit_payments_2026-08.csv
+[2026-08-21 23:12:12,169] INFO ies - BI batch complete for 2026-08. total=1 succeeded=1 failed=0 uploaded=True
+[2026-08-21 23:12:12,179] INFO django.server - "POST /api/bi/batch/run/ HTTP/1.1" 200 95
+[2026-08-21 23:38:21,997] INFO django.utils.autoreload - C:\Users\Shubham\django_project\IES_Application\bi\models.py changed, reloading.
+[2026-08-21 23:38:24,166] INFO django.utils.autoreload - Watching for file changes with StatReloader
+[2026-08-21 23:38:28,464] INFO django.utils.autoreload - C:\Users\Shubham\django_project\IES_Application\bi\models.py changed, reloading.
+[2026-08-21 23:38:30,674] INFO django.utils.autoreload - Watching for file changes with StatReloader
+[2026-08-22 17:42:51,480] INFO django.utils.autoreload - Watching for file changes with StatReloader
+[2026-08-22 17:43:29,879] WARNING ies - Handled exception in AccountViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:43:29,880] WARNING ies - Handled exception in PlanViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:43:29,880] WARNING ies - Handled exception in AccountViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:43:29,880] WARNING ies - Handled exception in PlanViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:43:29,887] WARNING django.request - Unauthorized: /api/accounts/users/
+[2026-08-22 17:43:29,887] WARNING django.request - Unauthorized: /api/accounts/plans/
+[2026-08-22 17:43:29,888] WARNING django.request - Unauthorized: /api/accounts/users/
+[2026-08-22 17:43:29,888] WARNING django.request - Unauthorized: /api/accounts/plans/
+[2026-08-22 17:43:29,894] WARNING django.server - "OPTIONS /api/accounts/users/ HTTP/1.1" 401 108
+[2026-08-22 17:43:29,902] WARNING django.server - "OPTIONS /api/accounts/plans/ HTTP/1.1" 401 108
+[2026-08-22 17:43:29,908] WARNING django.server - "OPTIONS /api/accounts/users/ HTTP/1.1" 401 108
+[2026-08-22 17:43:29,911] WARNING django.server - "OPTIONS /api/accounts/plans/ HTTP/1.1" 401 108
+[2026-08-22 17:46:19,071] WARNING ies - Handled exception in ApplicationViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:46:19,072] WARNING ies - Handled exception in ApplicationViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:46:19,074] WARNING django.request - Unauthorized: /api/ar/applications/
+[2026-08-22 17:46:19,075] WARNING django.request - Unauthorized: /api/ar/applications/
+[2026-08-22 17:46:19,081] WARNING django.server - "OPTIONS /api/ar/applications/ HTTP/1.1" 401 108
+[2026-08-22 17:46:19,127] WARNING django.server - "OPTIONS /api/ar/applications/ HTTP/1.1" 401 108
+[2026-08-22 17:46:22,185] WARNING ies - Handled exception in NoticeViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:46:22,188] WARNING ies - Handled exception in BatchStatusAPIView: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:46:22,190] WARNING ies - Handled exception in NoticeViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:46:22,191] WARNING ies - Handled exception in BatchStatusAPIView: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:46:22,192] WARNING django.request - Unauthorized: /api/co/notices/
+[2026-08-22 17:46:22,193] WARNING django.request - Unauthorized: /api/co/batch/status/
+[2026-08-22 17:46:22,195] WARNING django.request - Unauthorized: /api/co/notices/
+[2026-08-22 17:46:22,195] WARNING django.request - Unauthorized: /api/co/batch/status/
+[2026-08-22 17:46:22,197] WARNING django.server - "OPTIONS /api/co/batch/status/ HTTP/1.1" 401 108
+[2026-08-22 17:46:22,198] WARNING django.server - "OPTIONS /api/co/notices/ HTTP/1.1" 401 108
+[2026-08-22 17:46:22,198] WARNING django.server - "OPTIONS /api/co/notices/ HTTP/1.1" 401 108
+[2026-08-22 17:46:22,198] WARNING django.server - "OPTIONS /api/co/batch/status/ HTTP/1.1" 401 108
+[2026-08-22 17:46:37,784] WARNING ies - Handled exception in BenefitInfoViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:46:37,786] WARNING ies - Handled exception in BIBatchStatusAPIView: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:46:37,788] WARNING ies - Handled exception in BenefitInfoViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:46:37,789] WARNING django.request - Unauthorized: /api/bi/benefits/
+[2026-08-22 17:46:37,792] WARNING ies - Handled exception in BIBatchStatusAPIView: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:46:37,793] WARNING django.request - Unauthorized: /api/bi/batch/status/
+[2026-08-22 17:46:37,794] WARNING django.request - Unauthorized: /api/bi/benefits/
+[2026-08-22 17:46:37,795] WARNING django.request - Unauthorized: /api/bi/batch/status/
+[2026-08-22 17:46:37,796] WARNING django.server - "OPTIONS /api/bi/benefits/ HTTP/1.1" 401 108
+[2026-08-22 17:46:37,796] WARNING django.server - "OPTIONS /api/bi/batch/status/ HTTP/1.1" 401 108
+[2026-08-22 17:46:37,798] WARNING django.server - "OPTIONS /api/bi/benefits/ HTTP/1.1" 401 108
+[2026-08-22 17:46:37,819] WARNING django.server - "OPTIONS /api/bi/batch/status/ HTTP/1.1" 401 108
+[2026-08-22 17:46:44,883] WARNING ies - Handled exception in AccountViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:46:44,884] WARNING ies - Handled exception in AccountViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:46:44,886] WARNING django.request - Unauthorized: /api/accounts/users/
+[2026-08-22 17:46:44,887] WARNING django.request - Unauthorized: /api/accounts/users/
+[2026-08-22 17:46:44,888] WARNING django.server - "OPTIONS /api/accounts/users/ HTTP/1.1" 401 108
+[2026-08-22 17:46:44,889] WARNING django.server - "OPTIONS /api/accounts/users/ HTTP/1.1" 401 108
+[2026-08-22 17:46:50,681] WARNING ies - Handled exception in AccountViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:46:50,683] WARNING ies - Handled exception in AccountViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:46:50,683] WARNING django.request - Unauthorized: /api/accounts/users/
+[2026-08-22 17:46:50,684] WARNING django.request - Unauthorized: /api/accounts/users/
+[2026-08-22 17:46:50,686] WARNING django.server - "OPTIONS /api/accounts/users/ HTTP/1.1" 401 108
+[2026-08-22 17:46:50,686] WARNING django.server - "OPTIONS /api/accounts/users/ HTTP/1.1" 401 108
+[2026-08-22 17:54:08,612] WARNING ies - Handled exception in AccountViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:54:08,613] WARNING django.request - Unauthorized: /api/accounts/users/
+[2026-08-22 17:54:08,614] WARNING django.server - "OPTIONS /api/accounts/users/ HTTP/1.1" 401 108
+[2026-08-22 17:58:04,991] WARNING ies - Handled exception in AccountViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:58:04,992] WARNING django.request - Unauthorized: /api/accounts/users/
+[2026-08-22 17:58:04,994] WARNING ies - Handled exception in AccountViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:58:04,995] WARNING django.request - Unauthorized: /api/accounts/users/
+[2026-08-22 17:58:04,995] WARNING django.server - "OPTIONS /api/accounts/users/ HTTP/1.1" 401 108
+[2026-08-22 17:58:04,998] WARNING django.server - "OPTIONS /api/accounts/users/ HTTP/1.1" 401 108
+[2026-08-22 17:58:09,312] WARNING ies - Handled exception in AccountViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:58:09,316] WARNING ies - Handled exception in PlanViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:58:09,321] WARNING ies - Handled exception in AccountViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:58:09,319] WARNING django.request - Unauthorized: /api/accounts/users/
+[2026-08-22 17:58:09,322] WARNING django.request - Unauthorized: /api/accounts/plans/
+[2026-08-22 17:58:09,326] WARNING django.request - Unauthorized: /api/accounts/users/
+[2026-08-22 17:58:09,328] WARNING django.server - "OPTIONS /api/accounts/users/ HTTP/1.1" 401 108
+[2026-08-22 17:58:09,331] WARNING django.server - "OPTIONS /api/accounts/plans/ HTTP/1.1" 401 108
+[2026-08-22 17:58:09,335] WARNING ies - Handled exception in PlanViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:58:09,338] WARNING django.server - "OPTIONS /api/accounts/users/ HTTP/1.1" 401 108
+[2026-08-22 17:58:09,340] WARNING django.request - Unauthorized: /api/accounts/plans/
+[2026-08-22 17:58:09,342] WARNING django.server - "OPTIONS /api/accounts/plans/ HTTP/1.1" 401 108
+[2026-08-22 17:58:11,555] WARNING ies - Handled exception in ApplicationViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:58:11,556] WARNING ies - Handled exception in ApplicationViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 17:58:11,564] WARNING django.request - Unauthorized: /api/ar/applications/
+[2026-08-22 17:58:11,566] WARNING django.request - Unauthorized: /api/ar/applications/
+[2026-08-22 17:58:11,567] WARNING django.server - "OPTIONS /api/ar/applications/ HTTP/1.1" 401 108
+[2026-08-22 17:58:11,568] WARNING django.server - "OPTIONS /api/ar/applications/ HTTP/1.1" 401 108
+[2026-08-22 18:01:33,925] INFO django.utils.autoreload - Watching for file changes with StatReloader
+[2026-08-22 18:01:42,170] WARNING ies - Handled exception in ApplicationViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 18:01:42,171] WARNING ies - Handled exception in ApplicationViewSet: NotAuthenticated | status=401 | detail={'detail': ErrorDetail(string='Authentication credentials were not provided.', code='not_authenticated')}
+[2026-08-22 18:01:42,177] WARNING django.request - Unauthorized: /api/ar/applications/
+[2026-08-22 18:01:42,178] WARNING django.server - "OPTIONS /api/ar/applications/ HTTP/1.1" 401 108
+[2026-08-22 18:01:42,177] WARNING django.request - Unauthorized: /api/ar/applications/
+[2026-08-22 18:01:42,183] WARNING django.server - "OPTIONS /api/ar/applications/ HTTP/1.1" 401 108
+[2026-08-22 18:04:16,203] INFO django.server - "OPTIONS /api/accounts/login/ HTTP/1.1" 200 252
+[2026-08-22 18:13:45,493] INFO django.utils.autoreload - Watching for file changes with StatReloader
+[2026-08-22 18:14:18,718] INFO django.server - "OPTIONS /api/accounts/login/ HTTP/1.1" 200 252
+[2026-08-22 18:58:48,382] INFO django.utils.autoreload - Watching for file changes with StatReloader
+[2026-08-22 18:58:53,227] INFO django.server - "OPTIONS /api/accounts/login/ HTTP/1.1" 200 252
+[2026-08-22 18:59:12,243] INFO django.server - "OPTIONS /api/accounts/login/ HTTP/1.1" 200 252
+[2026-08-22 18:59:57,066] INFO django.server - "OPTIONS /api/accounts/login/ HTTP/1.1" 200 252
+[2026-08-22 19:03:38,171] INFO django.utils.autoreload - C:\Users\Shubham\django_project\IES_Application\IES_Application\settings.py changed, reloading.
+[2026-08-22 19:03:39,704] INFO django.utils.autoreload - Watching for file changes with StatReloader
+[2026-08-22 19:04:16,839] INFO django.server - "OPTIONS /api/accounts/login/ HTTP/1.1" 200 0
+[2026-08-22 19:04:19,834] INFO django.server - "POST /api/accounts/login/ HTTP/1.1" 200 835
+[2026-08-22 19:04:19,905] INFO django.server - "OPTIONS /api/accounts/users/ HTTP/1.1" 200 0
+[2026-08-22 19:04:19,912] INFO django.server - "OPTIONS /api/accounts/users/ HTTP/1.1" 200 0
+[2026-08-22 19:04:19,920] INFO django.server - "OPTIONS /api/accounts/plans/ HTTP/1.1" 200 0
+[2026-08-22 19:04:19,929] INFO django.server - "OPTIONS /api/accounts/plans/ HTTP/1.1" 200 0
+[2026-08-22 19:04:19,960] INFO django.server - "GET /api/accounts/users/ HTTP/1.1" 200 998
+[2026-08-22 19:04:19,968] INFO django.server - "GET /api/accounts/plans/ HTTP/1.1" 200 270
+[2026-08-22 19:04:19,998] INFO django.server - "GET /api/accounts/plans/ HTTP/1.1" 200 270
+[2026-08-22 19:04:19,998] INFO django.server - "GET /api/accounts/users/ HTTP/1.1" 200 998
+[2026-08-22 19:04:25,009] INFO django.server - "GET /api/accounts/plans/ HTTP/1.1" 200 270
+[2026-08-22 19:04:25,036] INFO django.server - "GET /api/accounts/plans/ HTTP/1.1" 200 270
+[2026-08-22 19:04:27,423] INFO django.server - "GET /api/accounts/users/ HTTP/1.1" 200 998
+[2026-08-22 19:04:27,443] INFO django.server - "GET /api/accounts/users/ HTTP/1.1" 200 998
+[2026-08-22 19:04:31,605] INFO django.server - "OPTIONS /api/bi/benefits/ HTTP/1.1" 200 0
+[2026-08-22 19:04:31,611] INFO django.server - "OPTIONS /api/bi/batch/status/ HTTP/1.1" 200 0
+[2026-08-22 19:04:31,614] INFO django.server - "OPTIONS /api/bi/benefits/ HTTP/1.1" 200 0
+[2026-08-22 19:04:31,615] INFO django.server - "OPTIONS /api/bi/batch/status/ HTTP/1.1" 200 0
+[2026-08-22 19:04:31,690] INFO django.server - "GET /api/bi/benefits/ HTTP/1.1" 200 191
+[2026-08-22 19:04:31,690] INFO django.server - "GET /api/bi/batch/status/ HTTP/1.1" 200 42
+[2026-08-22 19:04:31,722] INFO django.server - "GET /api/bi/batch/status/ HTTP/1.1" 200 42
+[2026-08-22 19:04:31,725] INFO django.server - "GET /api/bi/benefits/ HTTP/1.1" 200 191
+[2026-08-22 19:04:37,891] INFO django.server - "GET /api/accounts/users/ HTTP/1.1" 200 998
+[2026-08-22 19:04:37,908] INFO django.server - "GET /api/accounts/users/ HTTP/1.1" 200 998
+[2026-08-22 19:09:06,494] INFO django.server - "POST /api/accounts/users/ HTTP/1.1" 201 160
+[2026-08-22 19:09:06,543] INFO django.server - "GET /api/accounts/users/ HTTP/1.1" 200 1326
+[2026-08-22 19:09:11,586] INFO django.server - "OPTIONS /api/accounts/users/4/unlock/ HTTP/1.1" 200 0
+[2026-08-22 19:09:11,612] INFO django.server - "POST /api/accounts/users/4/unlock/ HTTP/1.1" 200 329
+[2026-08-22 19:09:11,641] INFO django.server - "GET /api/accounts/users/ HTTP/1.1" 200 1328
+[2026-08-22 19:09:44,977] INFO django.server - "POST /api/accounts/login/ HTTP/1.1" 200 826
+[2026-08-22 19:09:51,487] INFO django.server - "OPTIONS /api/ar/applications/ HTTP/1.1" 200 0
+[2026-08-22 19:09:51,491] INFO django.server - "OPTIONS /api/ar/applications/ HTTP/1.1" 200 0
+[2026-08-22 19:09:51,507] INFO django.server - "GET /api/ar/applications/ HTTP/1.1" 200 714
+[2026-08-22 19:09:51,535] INFO django.server - "GET /api/ar/applications/ HTTP/1.1" 200 714
+[2026-08-22 19:09:58,695] INFO django.server - "OPTIONS /api/co/batch/status/ HTTP/1.1" 200 0
+[2026-08-22 19:09:58,695] INFO django.server - "OPTIONS /api/co/notices/ HTTP/1.1" 200 0
+[2026-08-22 19:09:58,732] INFO django.server - "GET /api/co/notices/ HTTP/1.1" 200 439
+[2026-08-22 19:09:58,734] INFO django.server - "GET /api/co/batch/status/ HTTP/1.1" 200 22
+[2026-08-22 19:09:58,774] INFO django.server - "GET /api/co/batch/status/ HTTP/1.1" 200 22
+[2026-08-22 19:09:58,777] INFO django.server - "GET /api/co/notices/ HTTP/1.1" 200 439
+[2026-08-22 19:10:32,809] INFO django.server - "GET /api/bi/batch/status/ HTTP/1.1" 200 42
+[2026-08-22 19:10:32,818] INFO django.server - "GET /api/bi/benefits/ HTTP/1.1" 200 191
+[2026-08-22 19:10:32,838] INFO django.server - "GET /api/bi/batch/status/ HTTP/1.1" 200 42
+[2026-08-22 19:10:32,842] INFO django.server - "GET /api/bi/benefits/ HTTP/1.1" 200 191
+[2026-08-22 19:10:41,995] INFO django.server - "GET /api/ar/applications/ HTTP/1.1" 200 714
+[2026-08-22 19:10:42,015] INFO django.server - "GET /api/ar/applications/ HTTP/1.1" 200 714
+[2026-08-22 19:10:47,887] INFO django.server - "GET /api/co/batch/status/ HTTP/1.1" 200 22
+[2026-08-22 19:10:47,888] INFO django.server - "GET /api/co/notices/ HTTP/1.1" 200 439
+[2026-08-22 19:10:47,910] INFO django.server - "GET /api/co/batch/status/ HTTP/1.1" 200 22
+[2026-08-22 19:10:47,916] INFO django.server - "GET /api/co/notices/ HTTP/1.1" 200 439
+[2026-08-22 19:10:51,957] INFO django.server - "GET /media/notices/3_MEDICARE_2.pdf HTTP/1.1" 200 2181
+[2026-08-22 19:10:53,996] WARNING django.request - Not Found: /favicon.ico
+[2026-08-22 19:10:53,997] WARNING django.server - "GET /favicon.ico HTTP/1.1" 404 3292
+[2026-08-22 19:11:24,178] INFO django.server - "GET /media/notices/2_MEDICARE_1.pdf HTTP/1.1" 200 2113
+[2026-08-22 19:11:48,762] INFO django.server - "GET /api/co/batch/status/ HTTP/1.1" 200 22
+[2026-08-22 19:11:48,762] INFO django.server - "GET /api/co/notices/ HTTP/1.1" 200 439
+[2026-08-22 19:11:48,782] INFO django.server - "GET /api/co/batch/status/ HTTP/1.1" 200 22
+[2026-08-22 19:11:48,787] INFO django.server - "GET /api/co/notices/ HTTP/1.1" 200 439
+[2026-08-22 19:11:55,050] INFO django.server - "GET /api/bi/benefits/ HTTP/1.1" 200 191
+[2026-08-22 19:11:55,059] INFO django.server - "GET /api/bi/batch/status/ HTTP/1.1" 200 42
+[2026-08-22 19:11:55,085] INFO django.server - "GET /api/bi/benefits/ HTTP/1.1" 200 191
+[2026-08-22 19:11:55,089] INFO django.server - "GET /api/bi/batch/status/ HTTP/1.1" 200 42
+[2026-08-22 19:14:22,114] INFO django.server - "OPTIONS /api/ar/register/ HTTP/1.1" 200 0
+[2026-08-22 19:14:22,125] INFO ies - AR registration request received from user=rambhau@gmail.com
+[2026-08-22 19:14:22,130] INFO ies - Calling SSN validation service | url=http://127.0.0.1:8001/api/citizens/validate-ssn/ | ssn ending in 8063
+[2026-08-22 19:14:22,229] INFO ies - SSN validation success for SSN ending in 8063 | state=RI
+[2026-08-22 19:14:22,261] INFO ies - Application created successfully. case_num=4, created_by=rambhau@gmail.com
+[2026-08-22 19:14:22,269] INFO django.server - "POST /api/ar/register/ HTTP/1.1" 201 330
+[2026-08-22 19:14:22,299] INFO django.server - "OPTIONS /api/ar/applications/4/ HTTP/1.1" 200 0
+[2026-08-22 19:14:22,321] INFO django.server - "OPTIONS /api/ar/applications/4/ HTTP/1.1" 200 0
+[2026-08-22 19:14:22,348] INFO django.server - "GET /api/ar/applications/4/ HTTP/1.1" 200 257
+[2026-08-22 19:14:22,384] INFO django.server - "GET /api/ar/applications/4/ HTTP/1.1" 200 257
+[2026-08-22 19:14:37,702] INFO django.server - "OPTIONS /api/dc/applications/4/summary/ HTTP/1.1" 200 0
+[2026-08-22 19:14:37,705] INFO django.server - "OPTIONS /api/dc/applications/4/summary/ HTTP/1.1" 200 0
+[2026-08-22 19:14:37,725] WARNING ies - Handled exception in PlanViewSet: PermissionDenied | status=403 | detail={'detail': ErrorDetail(string='Only Admin users can perform this action.', code='permission_denied')}
+[2026-08-22 19:14:37,727] WARNING django.request - Forbidden: /api/accounts/plans/
+[2026-08-22 19:14:37,730] WARNING django.server - "GET /api/accounts/plans/ HTTP/1.1" 403 104
+[2026-08-22 19:14:37,754] WARNING ies - Handled exception in PlanViewSet: PermissionDenied | status=403 | detail={'detail': ErrorDetail(string='Only Admin users can perform this action.', code='permission_denied')}
+[2026-08-22 19:14:37,756] WARNING django.request - Forbidden: /api/accounts/plans/
+[2026-08-22 19:14:37,757] INFO django.server - "GET /api/dc/applications/4/summary/ HTTP/1.1" 200 79
+[2026-08-22 19:14:37,758] WARNING django.server - "GET /api/accounts/plans/ HTTP/1.1" 403 104
+[2026-08-22 19:14:37,789] INFO django.server - "GET /api/dc/applications/4/summary/ HTTP/1.1" 200 79
+[2026-08-22 19:17:04,338] INFO django.server - "GET /api/ar/applications/4/ HTTP/1.1" 200 257
+[2026-08-22 19:17:04,352] INFO django.server - "GET /api/ar/applications/4/ HTTP/1.1" 200 257
+[2026-08-22 19:17:07,226] INFO django.server - "OPTIONS /api/ed/applications/4/results/ HTTP/1.1" 200 0
+[2026-08-22 19:17:07,226] INFO django.server - "OPTIONS /api/ed/applications/4/results/ HTTP/1.1" 200 0
+[2026-08-22 19:17:07,256] INFO django.server - "GET /api/ed/applications/4/results/ HTTP/1.1" 200 2
+[2026-08-22 19:17:07,276] INFO django.server - "GET /api/ed/applications/4/results/ HTTP/1.1" 200 2
+[2026-08-22 19:17:09,136] INFO django.server - "OPTIONS /api/co/notices/?case_num=4 HTTP/1.1" 200 0
+[2026-08-22 19:17:09,137] INFO django.server - "OPTIONS /api/co/notices/?case_num=4 HTTP/1.1" 200 0
+[2026-08-22 19:17:09,155] INFO django.server - "GET /api/co/notices/?case_num=4 HTTP/1.1" 200 2
+[2026-08-22 19:17:09,166] INFO django.server - "GET /api/co/notices/?case_num=4 HTTP/1.1" 200 2
+[2026-08-22 19:17:10,311] INFO django.server - "OPTIONS /api/bi/benefits/?case_num=4 HTTP/1.1" 200 0
+[2026-08-22 19:17:10,312] INFO django.server - "OPTIONS /api/bi/benefits/?case_num=4 HTTP/1.1" 200 0
+[2026-08-22 19:17:10,329] INFO django.server - "GET /api/bi/benefits/?case_num=4 HTTP/1.1" 200 2
+[2026-08-22 19:17:10,342] INFO django.server - "GET /api/bi/benefits/?case_num=4 HTTP/1.1" 200 2
+[2026-08-22 19:17:11,631] WARNING ies - Handled exception in PlanViewSet: PermissionDenied | status=403 | detail={'detail': ErrorDetail(string='Only Admin users can perform this action.', code='permission_denied')}
+[2026-08-22 19:17:11,636] WARNING django.request - Forbidden: /api/accounts/plans/
+[2026-08-22 19:17:11,638] WARNING django.server - "GET /api/accounts/plans/ HTTP/1.1" 403 104
+[2026-08-22 19:17:11,645] INFO django.server - "GET /api/dc/applications/4/summary/ HTTP/1.1" 200 79
+[2026-08-22 19:17:11,651] WARNING ies - Handled exception in PlanViewSet: PermissionDenied | status=403 | detail={'detail': ErrorDetail(string='Only Admin users can perform this action.', code='permission_denied')}
+[2026-08-22 19:17:11,657] WARNING django.request - Forbidden: /api/accounts/plans/
+[2026-08-22 19:17:11,662] WARNING django.server - "GET /api/accounts/plans/ HTTP/1.1" 403 104
+[2026-08-22 19:17:11,669] INFO django.server - "GET /api/dc/applications/4/summary/ HTTP/1.1" 200 79
+[2026-08-22 19:17:44,455] INFO django.server - "GET /api/ar/applications/ HTTP/1.1" 200 972
+[2026-08-22 19:17:44,493] INFO django.server - "GET /api/ar/applications/ HTTP/1.1" 200 972
+[2026-08-22 19:17:47,662] INFO django.server - "GET /api/ar/applications/4/ HTTP/1.1" 200 257
+[2026-08-22 19:17:47,675] INFO django.server - "GET /api/ar/applications/4/ HTTP/1.1" 200 257
+[2026-08-22 19:17:51,829] INFO django.server - "GET /api/ar/applications/ HTTP/1.1" 200 972
+[2026-08-22 19:17:51,841] INFO django.server - "GET /api/ar/applications/ HTTP/1.1" 200 972
+[2026-08-22 19:17:53,275] INFO django.server - "OPTIONS /api/ar/applications/3/ HTTP/1.1" 200 0
+[2026-08-22 19:17:53,275] INFO django.server - "OPTIONS /api/ar/applications/3/ HTTP/1.1" 200 0
+[2026-08-22 19:17:53,286] INFO django.server - "GET /api/ar/applications/3/ HTTP/1.1" 200 232
+[2026-08-22 19:17:53,302] INFO django.server - "GET /api/ar/applications/3/ HTTP/1.1" 200 232
+[2026-08-22 19:17:55,087] INFO django.server - "OPTIONS /api/dc/applications/3/summary/ HTTP/1.1" 200 0
+[2026-08-22 19:17:55,088] INFO django.server - "OPTIONS /api/dc/applications/3/summary/ HTTP/1.1" 200 0
+[2026-08-22 19:17:55,099] WARNING ies - Handled exception in PlanViewSet: PermissionDenied | status=403 | detail={'detail': ErrorDetail(string='Only Admin users can perform this action.', code='permission_denied')}
+[2026-08-22 19:17:55,100] WARNING django.request - Forbidden: /api/accounts/plans/
+[2026-08-22 19:17:55,103] WARNING django.server - "GET /api/accounts/plans/ HTTP/1.1" 403 104
+[2026-08-22 19:17:55,115] WARNING ies - Handled exception in PlanViewSet: PermissionDenied | status=403 | detail={'detail': ErrorDetail(string='Only Admin users can perform this action.', code='permission_denied')}
+[2026-08-22 19:17:55,127] WARNING django.request - Forbidden: /api/accounts/plans/
+[2026-08-22 19:17:55,129] WARNING django.server - "GET /api/accounts/plans/ HTTP/1.1" 403 104
+[2026-08-22 19:17:55,139] INFO django.server - "GET /api/dc/applications/3/summary/ HTTP/1.1" 200 429
+[2026-08-22 19:17:55,172] INFO django.server - "GET /api/dc/applications/3/summary/ HTTP/1.1" 200 429
+[2026-08-22 19:18:29,938] INFO django.server - "GET /api/ar/applications/3/ HTTP/1.1" 200 232
+[2026-08-22 19:18:29,950] INFO django.server - "GET /api/ar/applications/3/ HTTP/1.1" 200 232
+[2026-08-22 19:18:32,547] WARNING ies - Handled exception in PlanViewSet: PermissionDenied | status=403 | detail={'detail': ErrorDetail(string='Only Admin users can perform this action.', code='permission_denied')}
+[2026-08-22 19:18:32,549] WARNING django.request - Forbidden: /api/accounts/plans/
+[2026-08-22 19:18:32,552] WARNING django.server - "GET /api/accounts/plans/ HTTP/1.1" 403 104
+[2026-08-22 19:18:32,554] INFO django.server - "GET /api/dc/applications/3/summary/ HTTP/1.1" 200 429
+[2026-08-22 19:18:32,571] WARNING ies - Handled exception in PlanViewSet: PermissionDenied | status=403 | detail={'detail': ErrorDetail(string='Only Admin users can perform this action.', code='permission_denied')}
+[2026-08-22 19:18:32,588] WARNING django.request - Forbidden: /api/accounts/plans/
+[2026-08-22 19:18:32,595] INFO django.server - "GET /api/dc/applications/3/summary/ HTTP/1.1" 200 429
+[2026-08-22 19:18:32,599] WARNING django.server - "GET /api/accounts/plans/ HTTP/1.1" 403 104
+[2026-08-22 19:18:42,191] INFO django.server - "GET /api/ar/applications/ HTTP/1.1" 200 972
+[2026-08-22 19:18:42,205] INFO django.server - "GET /api/ar/applications/ HTTP/1.1" 200 972
+[2026-08-22 19:18:43,641] INFO django.server - "GET /api/ar/applications/4/ HTTP/1.1" 200 257
+[2026-08-22 19:18:43,654] INFO django.server - "GET /api/ar/applications/4/ HTTP/1.1" 200 257
+[2026-08-22 19:18:44,992] WARNING ies - Handled exception in PlanViewSet: PermissionDenied | status=403 | detail={'detail': ErrorDetail(string='Only Admin users can perform this action.', code='permission_denied')}
+[2026-08-22 19:18:44,992] WARNING django.request - Forbidden: /api/accounts/plans/
+[2026-08-22 19:18:44,994] WARNING django.server - "GET /api/accounts/plans/ HTTP/1.1" 403 104
+[2026-08-22 19:18:45,001] INFO django.server - "GET /api/dc/applications/4/summary/ HTTP/1.1" 200 79
+[2026-08-22 19:18:45,005] WARNING ies - Handled exception in PlanViewSet: PermissionDenied | status=403 | detail={'detail': ErrorDetail(string='Only Admin users can perform this action.', code='permission_denied')}
+[2026-08-22 19:18:45,007] WARNING django.request - Forbidden: /api/accounts/plans/
+[2026-08-22 19:18:45,015] WARNING django.server - "GET /api/accounts/plans/ HTTP/1.1" 403 104
+[2026-08-22 19:18:45,029] INFO django.server - "GET /api/dc/applications/4/summary/ HTTP/1.1" 200 79
+[2026-08-22 19:20:20,019] INFO django.server - "GET /api/ar/applications/4/ HTTP/1.1" 200 257
+[2026-08-22 19:20:20,032] INFO django.server - "GET /api/ar/applications/4/ HTTP/1.1" 200 257
+[2026-08-22 19:21:29,628] INFO django.server - "GET /api/co/notices/ HTTP/1.1" 200 439
+[2026-08-22 19:21:29,638] INFO django.server - "GET /api/co/batch/status/ HTTP/1.1" 200 22
+[2026-08-22 19:21:29,651] INFO django.server - "GET /api/co/notices/ HTTP/1.1" 200 439
+[2026-08-22 19:21:29,664] INFO django.server - "GET /api/co/batch/status/ HTTP/1.1" 200 22
+[2026-08-22 19:21:58,850] INFO django.server - "GET /api/ar/applications/ HTTP/1.1" 200 972
+[2026-08-22 19:21:58,863] INFO django.server - "GET /api/ar/applications/ HTTP/1.1" 200 972
+[2026-08-22 19:22:01,219] INFO django.server - "GET /api/co/batch/status/ HTTP/1.1" 200 22
+[2026-08-22 19:22:01,219] INFO django.server - "GET /api/co/notices/ HTTP/1.1" 200 439
+[2026-08-22 19:22:01,238] INFO django.server - "GET /api/co/batch/status/ HTTP/1.1" 200 22
+[2026-08-22 19:22:01,246] INFO django.server - "GET /api/co/notices/ HTTP/1.1" 200 439
+[2026-08-22 19:22:31,821] INFO django.server - "GET /api/bi/benefits/ HTTP/1.1" 200 191
+[2026-08-22 19:22:31,826] INFO django.server - "GET /api/bi/batch/status/ HTTP/1.1" 200 42
+[2026-08-22 19:22:31,838] INFO django.server - "GET /api/bi/benefits/ HTTP/1.1" 200 191
+[2026-08-22 19:22:31,844] INFO django.server - "GET /api/bi/batch/status/ HTTP/1.1" 200 42
+[2026-08-22 19:28:33,955] INFO django.server - "POST /api/accounts/login/ HTTP/1.1" 200 835
+[2026-08-22 19:28:34,008] INFO django.server - "GET /api/accounts/users/ HTTP/1.1" 200 1328
+[2026-08-22 19:28:34,018] INFO django.server - "GET /api/accounts/plans/ HTTP/1.1" 200 270
+[2026-08-22 19:28:34,033] INFO django.server - "GET /api/accounts/users/ HTTP/1.1" 200 1328
+[2026-08-22 19:28:34,043] INFO django.server - "GET /api/accounts/plans/ HTTP/1.1" 200 270
+[2026-08-22 19:28:36,728] INFO django.server - "GET /api/ar/applications/ HTTP/1.1" 200 972
+[2026-08-22 19:28:36,741] INFO django.server - "GET /api/ar/applications/ HTTP/1.1" 200 972
+[2026-08-22 19:28:40,343] INFO django.server - "GET /api/co/batch/status/ HTTP/1.1" 200 22
+[2026-08-22 19:28:40,344] INFO django.server - "GET /api/co/notices/ HTTP/1.1" 200 439
+[2026-08-22 19:28:40,356] INFO django.server - "GET /api/co/batch/status/ HTTP/1.1" 200 22
+[2026-08-22 19:28:40,365] INFO django.server - "GET /api/co/notices/ HTTP/1.1" 200 439
+[2026-08-22 19:28:43,893] INFO django.server - "GET /api/bi/benefits/ HTTP/1.1" 200 191
+[2026-08-22 19:28:43,898] INFO django.server - "GET /api/bi/batch/status/ HTTP/1.1" 200 42
+[2026-08-22 19:28:43,911] INFO django.server - "GET /api/bi/benefits/ HTTP/1.1" 200 191
+[2026-08-22 19:28:43,917] INFO django.server - "GET /api/bi/batch/status/ HTTP/1.1" 200 42
+[2026-08-22 19:28:48,721] INFO django.server - "GET /api/accounts/users/ HTTP/1.1" 200 1328
+[2026-08-22 19:28:48,736] INFO django.server - "GET /api/accounts/users/ HTTP/1.1" 200 1328
+[2026-08-22 19:28:57,669] INFO django.server - "GET /api/accounts/plans/ HTTP/1.1" 200 270
+[2026-08-22 19:28:57,680] INFO django.server - "GET /api/accounts/plans/ HTTP/1.1" 200 270
+[2026-08-22 19:29:01,244] INFO django.server - "GET /api/co/batch/status/ HTTP/1.1" 200 22
+[2026-08-22 19:29:01,244] INFO django.server - "GET /api/co/notices/ HTTP/1.1" 200 439
+[2026-08-22 19:29:01,260] INFO django.server - "GET /api/co/batch/status/ HTTP/1.1" 200 22
+[2026-08-22 19:29:01,270] INFO django.server - "GET /api/co/notices/ HTTP/1.1" 200 439
+[2026-08-22 19:29:23,964] INFO django.server - "GET /api/ar/applications/ HTTP/1.1" 200 972
+[2026-08-22 19:29:23,977] INFO django.server - "GET /api/ar/applications/ HTTP/1.1" 200 972
+[2026-08-22 19:29:29,411] INFO django.server - "GET /api/accounts/users/ HTTP/1.1" 200 1328
+[2026-08-22 19:29:29,417] INFO django.server - "GET /api/accounts/plans/ HTTP/1.1" 200 270
+[2026-08-22 19:29:29,430] INFO django.server - "GET /api/accounts/users/ HTTP/1.1" 200 1328
+[2026-08-22 19:29:29,438] INFO django.server - "GET /api/accounts/plans/ HTTP/1.1" 200 270
