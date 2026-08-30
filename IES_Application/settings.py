@@ -176,6 +176,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Where generated files (notice PDFs, etc.) get saved and served from.
 MEDIA_URL = "/media/"
@@ -225,9 +226,12 @@ IES_REQUIRED_STATE = config("IES_REQUIRED_STATE", default="RI")
 # in both environments because the way logs are stored is
 # different.
 #
-#
 # ------------------------------------------------------------
-# 1. LOCAL DEVELOPMENT
+# 1. AWS ECS/FARGATE
+# ------------------------------------------------------------
+
+# ------------------------------------------------------------
+# 2. LOCAL DEVELOPMENT
 # ------------------------------------------------------------
 #
 # When running the application locally, for example:
