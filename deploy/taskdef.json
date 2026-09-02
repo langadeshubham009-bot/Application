@@ -34,7 +34,7 @@
         },
         {
           "name": "DB_PASSWORD",
-          "valueFrom": "arn:aws:secretsmanager:ap-south-1:137495817604:secret:db-connection-pass-0YXgzv"
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:137495817604:secret:db-connection-pass-0YXgzv:ies/db-password::"
         },
         {
           "name": "BI_SFTP_PASSWORD",
