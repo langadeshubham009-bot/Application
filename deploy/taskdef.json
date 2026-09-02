@@ -21,7 +21,7 @@
         { "name": "RUNNING_IN_CONTAINER", "value": "1" },
         { "name": "DEBUG", "value": "False" },
         { "name": "DB_HOST", "value": "ies-db.ctakay2mo7sq.ap-south-1.rds.amazonaws.com" },
-        { "name": "DB_NAME", "value": "ies-db" },
+        { "name": "DB_NAME", "value": " IES_DB" },
         { "name": "DB_USER", "value": "ies_app_user" },
         { "name": "ALLOWED_HOSTS", "value": "*" },
         { "name": "SSN_API_BASE_URL", "value": "http://127.0.0.1:8001/api" },
