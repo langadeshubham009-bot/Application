@@ -9,7 +9,7 @@ on:
     branches: [main]
 
 env:
-  AWS_REGION: us-east-1                          # change to your region
+  AWS_REGION: ap-south-1                          # change to your region
   ECR_REPOSITORY: ies-application                 # must already exist in ECR
   ECS_CLUSTER: ies-cluster                        # must already exist
   ECS_SERVICE: ies-service                        # must already exist
@@ -17,7 +17,7 @@ env:
   CONTAINER_NAME: ies-app                         # must match taskdef.json
 
 permissions:
-  id-token: write   # required for OIDC — no long-lived AWS keys stored in GitHub
+  id-token: write   # required for OIDC — no long-lived AWS keys stored in GitHub(genreate oidc tocken)
   contents: read
 
 jobs:
@@ -35,7 +35,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::ACCOUNT_ID:role/github-actions-ecs-deploy
+          role-to-assume: arn:aws:iam::137495817604:role/github-actions-ecs-deploy
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Login to Amazon ECR

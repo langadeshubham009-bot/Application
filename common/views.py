@@ -9,14 +9,25 @@ a container that's running but can't reach MySQL is NOT healthy,
 and the ALB should stop sending it traffic.
 """
 
+import logging
+
 from django.db import connection
 from django.http import JsonResponse
+
+logger = logging.getLogger(__name__)
 
 
 def health_check(request):
     try:
         with connection.cursor() as cursor:
             cursor.execute("SELECT 1")
+
         return JsonResponse({"status": "healthy"}, status=200)
+
     except Exception as e:
-        return JsonResponse({"status": "unhealthy", "error": str(e)}, status=503)
+        logger.exception("Health check database connection failed")
+
+        return JsonResponse(
+            {"status": "unhealthy", "error": str(e)},
+            status=503
+        )
