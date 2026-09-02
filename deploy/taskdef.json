@@ -1,0 +1,61 @@
+{
+  "family": "ies-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::137495817604:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::137495817604:role/ecsTaskRole",
+  "containerDefinitions": [
+    {
+      "name": "ies-app",
+      "image": "137495817604.dkr.ecr.ap-south-1.amazonaws.com/ies-application:latest",
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "essential": true,
+      "environment": [
+        { "name": "RUNNING_IN_CONTAINER", "value": "1" },
+        { "name": "DEBUG", "value": "False" },
+        { "name": "DB_HOST", "value": "ies-db.ctakay2mo7sq.ap-south-1.rds.amazonaws.com" },
+        { "name": "DB_NAME", "value": "IES_DB" },
+        { "name": "DB_USER", "value": "ies_app_user" },
+        { "name": "ALLOWED_HOSTS", "value": "*" },
+        { "name": "SSN_API_BASE_URL", "value": "http://127.0.0.1:8001/api" },
+        { "name": "BI_SFTP_HOST", "value": "127.0.0.1" }
+      ],
+      "secrets": [
+        {
+          "name": "SECRET_KEY",
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:137495817604:secret:ies/django-secret-key-O4gBuX"
+        },
+        {
+          "name": "DB_PASSWORD",
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:137495817604:secret:db-connection-pass-0YXgzv"
+        },
+        {
+          "name": "BI_SFTP_PASSWORD",
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:137495817604:secret:ies/bi-sftp-password-QLmRAB"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/ies-application",
+          "awslogs-region": "ap-south-1",
+          "awslogs-stream-prefix": "ies"
+        }
+      },
+      "healthCheck": {
+        "command": ["CMD-SHELL", "curl -f http://localhost:8000/health/ || exit 1"],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 15
+      }
+    }
+  ]
+}

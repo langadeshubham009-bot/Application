@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'bi',
     'reports',
     'ed',
+    'common',
 ]
 
 # Use our custom User model (IES_USERS) instead of Django's default
@@ -175,6 +176,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Where generated files (notice PDFs, etc.) get saved and served from.
 MEDIA_URL = "/media/"
@@ -209,65 +211,363 @@ SSN_API_TIMEOUT = config("SSN_API_TIMEOUT", default=10, cast=int)
 IES_REQUIRED_STATE = config("IES_REQUIRED_STATE", default="RI")
 
 
-# ---------------------------------------------------------------------------
-# Logging
-# ---------------------------------------------------------------------------
-# Writes to both the console (so you see it live in `runserver`) and a
-# rotating file (so history survives after you close the terminal).
-# LOGS_DIR is created automatically if it doesn't exist.
+# ============================================================
+# LOGGING CONFIGURATION
+# ============================================================
+#
+# WHY THIS IF/ELSE BLOCK IS REQUIRED:
+#
+# This application runs in two different environments:
+#
+# 1. LOCAL DEVELOPMENT
+# 2. AWS ECS/Fargate CONTAINER
 
-LOGS_DIR = BASE_DIR / "logs"
-LOGS_DIR.mkdir(exist_ok=True)
+# We should NOT use exactly the same logging configuration
+# in both environments because the way logs are stored is
+# different.
+#
+# ------------------------------------------------------------
+# 1. AWS ECS/FARGATE
+# ------------------------------------------------------------
 
-LOGGING = {
-    "version": 1,
-    "disable_existing_loggers": False,
-    "formatters": {
-        "verbose": {
-            "format": "[{asctime}] {levelname} {name} - {message}",
-            "style": "{",
+# ------------------------------------------------------------
+# 2. LOCAL DEVELOPMENT
+# ------------------------------------------------------------
+#
+# When running the application locally, for example:
+#
+#     python manage.py runserver
+#
+# it is useful to have:
+#
+#     Console logs
+#          +
+#     Log files
+#
+# Console logs help us see what is happening immediately.
+#
+# Log files give us historical logs even after the terminal
+# is closed.
+#
+# Therefore, locally we use:
+#
+#     console
+#     ies_app.log
+#     ies_errors.log
+#
+# The log files also use RotatingFileHandler so that the files
+# don't grow forever.
+#
+#
+# ------------------------------------------------------------
+# 2. AWS ECS/FARGATE
+# ------------------------------------------------------------
+#
+# In ECS/Fargate, the container is temporary/ephemeral.
+#
+# A container can be stopped and replaced during:
+#
+#     - deployments
+#     - scaling
+#     - task failures
+#     - health check failures
+#
+# Any log file stored only inside the container can therefore
+# disappear when that container is removed.
+#
+# For example:
+#
+#     Container
+#         |
+#         └── /app/logs/ies_app.log
+#
+# Container stops
+#         |
+#         ↓
+# Container removed
+#         |
+#         ↓
+# Local log file is gone
+#
+#
+# Therefore, inside ECS/Fargate we don't depend on local
+# log files for persistent application logs.
+#
+# Instead:
+#
+#     Django/Gunicorn
+#            |
+#            ↓
+#       stdout/stderr
+#            |
+#            ↓
+#          Docker
+#            |
+#            ↓
+#        ECS awslogs
+#            |
+#            ↓
+#      CloudWatch Logs
+#
+# CloudWatch becomes the central place where we can view and
+# retain application logs.
+#
+#
+# ------------------------------------------------------------
+# HOW RUNNING_IN_CONTAINER WORKS
+# ------------------------------------------------------------
+#
+# Dockerfile sets:
+#
+#     ENV RUNNING_IN_CONTAINER=1
+#
+# Django reads that value here:
+#
+#     RUNNING_IN_CONTAINER = config(
+#         "RUNNING_IN_CONTAINER",
+#         default=False,
+#         cast=bool
+#     )
+#
+# Therefore:
+#
+#     Local machine
+#         ↓
+#     RUNNING_IN_CONTAINER=False
+#         ↓
+#     ELSE block
+#         ↓
+#     Console + rotating files
+#
+#
+#     Docker/ECS
+#         ↓
+#     RUNNING_IN_CONTAINER=True
+#         ↓
+#     IF block
+#         ↓
+#     Console only
+#         ↓
+#     ECS sends logs to CloudWatch
+#
+#
+# IMPORTANT:
+# The local LOGGING configuration MUST remain INSIDE the
+# ELSE block.
+#
+# If we define the local LOGGING configuration outside the
+# ELSE block, it can overwrite the container configuration
+# and the application may start writing logs to files inside
+# the ECS container instead of sending them only to stdout/
+# stderr.
+# ============================================================
+
+
+RUNNING_IN_CONTAINER = config(
+    "RUNNING_IN_CONTAINER",
+    default=False,
+    cast=bool,
+)
+
+
+# ============================================================
+# PRODUCTION / ECS / FARGATE LOGGING
+# ============================================================
+#
+# When RUNNING_IN_CONTAINER=True:
+#
+#     Django
+#        ↓
+#     console
+#        ↓
+#     stdout/stderr
+#        ↓
+#     ECS awslogs
+#        ↓
+#     CloudWatch
+#
+# We intentionally DO NOT use RotatingFileHandler here.
+# ============================================================
+
+if RUNNING_IN_CONTAINER:
+
+    LOGGING = {
+        "version": 1,
+
+        "disable_existing_loggers": False,
+
+        "formatters": {
+            "verbose": {
+                "format": "[{asctime}] {levelname} {name} - {message}",
+                "style": "{",
+            },
         },
-        "simple": {
-            "format": "{levelname} {message}",
-            "style": "{",
+
+        "handlers": {
+            "console": {
+                "class": "logging.StreamHandler",
+                "formatter": "verbose",
+                "level": "INFO",
+            },
         },
-    },
-    "handlers": {
-        "console": {
-            "class": "logging.StreamHandler",
-            "formatter": "simple",
-            "level": "INFO",
+
+        "loggers": {
+
+            # Application logs.
+            #
+            # Example:
+            #     logger = logging.getLogger("ies")
+            #
+            # These logs go to stdout/stderr.
+            "ies": {
+                "handlers": ["console"],
+                "level": "INFO",
+                "propagate": False,
+            },
+
+            # Django's own logs.
+            #
+            # These also go to stdout/stderr so ECS can capture
+            # them and send them to CloudWatch.
+            "django": {
+                "handlers": ["console"],
+                "level": "INFO",
+                "propagate": False,
+            },
         },
-        "file": {
-            "class": "logging.handlers.RotatingFileHandler",
-            "filename": LOGS_DIR / "ies_app.log",
-            "maxBytes": 5 * 1024 * 1024,  # 5 MB per file
-            "backupCount": 5,             # keep last 5 rotated files
-            "formatter": "verbose",
-            "level": "INFO",
+    }
+
+
+# ============================================================
+# LOCAL DEVELOPMENT LOGGING
+# ============================================================
+#
+# When RUNNING_IN_CONTAINER=False:
+#
+#     Django
+#        |
+#        +------> Console
+#        |
+#        +------> ies_app.log
+#        |
+#        └------> ies_errors.log
+#
+# This configuration is useful during local development because
+# we want both real-time console output and persistent local
+# log history.
+# ============================================================
+
+else:
+
+    # Create the logs directory if it doesn't already exist.
+    #
+    # Example:
+    #
+    #     project/
+    #         logs/
+    #             ies_app.log
+    #             ies_errors.log
+    #
+    LOGS_DIR = BASE_DIR / "logs"
+    LOGS_DIR.mkdir(exist_ok=True)
+
+    LOGGING = {
+        "version": 1,
+
+        "disable_existing_loggers": False,
+
+        "formatters": {
+
+            "verbose": {
+                "format": "[{asctime}] {levelname} {name} - {message}",
+                "style": "{",
+            },
+
+            "simple": {
+                "format": "{levelname} {message}",
+                "style": "{",
+            },
         },
-        "error_file": {
-            "class": "logging.handlers.RotatingFileHandler",
-            "filename": LOGS_DIR / "ies_errors.log",
-            "maxBytes": 5 * 1024 * 1024,
-            "backupCount": 5,
-            "formatter": "verbose",
-            "level": "ERROR",
+
+        "handlers": {
+
+            # Logs appear directly in the terminal.
+            "console": {
+                "class": "logging.StreamHandler",
+                "formatter": "simple",
+                "level": "INFO",
+            },
+
+            # General application logs.
+            #
+            # RotatingFileHandler prevents one log file from
+            # growing indefinitely.
+            "file": {
+                "class": "logging.handlers.RotatingFileHandler",
+                "filename": LOGS_DIR / "ies_app.log",
+
+                # Maximum size of one log file = 5 MB.
+                "maxBytes": 5 * 1024 * 1024,
+
+                # Keep the previous 5 log files.
+                "backupCount": 5,
+
+                "formatter": "verbose",
+                "level": "INFO",
+            },
+
+            # Error logs only.
+            "error_file": {
+                "class": "logging.handlers.RotatingFileHandler",
+                "filename": LOGS_DIR / "ies_errors.log",
+
+                "maxBytes": 5 * 1024 * 1024,
+
+                "backupCount": 5,
+
+                "formatter": "verbose",
+                "level": "ERROR",
+            },
         },
-    },
-    "loggers": {
-        # Our own application code logs under the "ies" logger name
-        # (see logger = logging.getLogger("ies") in each module).
-        "ies": {
-            "handlers": ["console", "file", "error_file"],
-            "level": "INFO",
-            "propagate": False,
+
+        "loggers": {
+
+            # Our application logs.
+            #
+            # Example:
+            #
+            #     logger = logging.getLogger("ies")
+            #
+            # These logs go to:
+            #
+            #     Console
+            #     ies_app.log
+            #     ies_errors.log
+            #
+            "ies": {
+                "handlers": [
+                    "console",
+                    "file",
+                    "error_file",
+                ],
+                "level": "INFO",
+                "propagate": False,
+            },
+
+            # Django's internal logs.
+            #
+            # These go to:
+            #
+            #     Console
+            #     ies_app.log
+            #
+            "django": {
+                "handlers": [
+                    "console",
+                    "file",
+                ],
+                "level": "INFO",
+                "propagate": False,
+            },
         },
-        # Django's own internal logs (requests, server errors)
-        "django": {
-            "handlers": ["console", "file"],
-            "level": "INFO",
-            "propagate": False,
-        },
-    },
 }

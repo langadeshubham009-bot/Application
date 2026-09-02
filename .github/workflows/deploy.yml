@@ -1,0 +1,71 @@
+name: Deploy IES to ECS
+
+# Runs on every push to main. In a real team, you'd usually gate
+# this behind a PR-merge, and maybe add a separate workflow that
+# runs tests on every PR (not just on merge to main) — ask me to
+# add that once this deploy flow is working.
+on:
+  push:
+    branches: [main]
+
+env:
+  AWS_REGION: ap-south-1                          # change to your region
+  ECR_REPOSITORY: ies-application                 # must already exist in ECR
+  ECS_CLUSTER: ies-cluster                        # must already exist
+  ECS_SERVICE: ies-service                        # must already exist
+  ECS_TASK_DEFINITION: deploy/taskdef.json
+  CONTAINER_NAME: ies-app                         # must match taskdef.json
+
+permissions:
+  id-token: write   # required for OIDC — no long-lived AWS keys stored in GitHub(genreate oidc tocken)
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # OIDC: GitHub proves its identity to AWS directly, AWS hands
+      # back a short-lived token. No AWS access key/secret sitting
+      # in GitHub Secrets that could leak — this is the current
+      # recommended approach over long-lived IAM user credentials.
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::137495817604:role/github-actions-ecs-deploy
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build, tag, and push image to ECR
+        id: build-image
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
+          docker tag $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG $ECR_REGISTRY/$ECR_REPOSITORY:latest
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
+          echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> $GITHUB_OUTPUT
+
+      - name: Fill in new image in task definition
+        id: task-def
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: ${{ env.ECS_TASK_DEFINITION }}
+          container-name: ${{ env.CONTAINER_NAME }}
+          image: ${{ steps.build-image.outputs.image }}
+
+      - name: Deploy to Amazon ECS
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.task-def.outputs.task-definition }}
+          service: ${{ env.ECS_SERVICE }}
+          cluster: ${{ env.ECS_CLUSTER }}
+          wait-for-service-stability: true
